@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 - Kavita Didi! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #1b2845 0%, #090a0f 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #f8f9fa;
+            padding: 16px;
+        }
+        canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 23, 42, 0.88);
+            border: 2px solid #d4af37;
+            border-radius: 24px;
+            padding: 30px 22px;
+            max-width: 470px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.35);
+            backdrop-filter: blur(10px);
+        }
+        .step-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1px solid #d4af37;
+            color: #ffd700;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 4.5%;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            transition: width 0.35s ease;
+        }
+        .step-icon {
+            font-size: 3.3rem;
+            margin-bottom: 10px;
+            animation: float 2.2s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .step-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #f9e29c, #d4af37, #fff5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .step-text {
+            font-size: 0.97rem;
+            line-height: 1.75;
+            color: #e2e8f0;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        .shayari {
+            font-style: italic;
+            color: #fde68a;
+            background: rgba(212, 175, 55, 0.08);
+            border-left: 3px solid #d4af37;
+            padding: 12px 14px;
+            border-radius: 8px;
+            width: 100%;
+            text-align: center;
+            line-height: 1.75;
+        }
+        .highlight { color: #ffd700; font-weight: 600; }
+
+        .gift-box {
+            font-size: 4.3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+            margin: 8px 0;
+        }
+        .gift-box:hover { transform: scale(1.15) rotate(-5deg); }
+        .quiz-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #d4af37;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 4px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+        .quiz-btn:hover { background: #d4af37; color: #0f172a; font-weight: 600; }
+
+        .star-grid, .balloon-grid {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        .tap-star, .tap-balloon {
+            font-size: 2.3rem;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.3s;
+            user-select: none;
+        }
+        .tap-balloon:hover { transform: scale(1.2) translateY(-4px); }
+        .tap-star.popped, .tap-balloon.popped {
+            opacity: 0.15;
+            transform: scale(0.4);
+            pointer-events: none;
+        }
+        .balloon-note {
+            margin-top: 8px;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px dashed #d4af37;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            color: #fde68a;
+            min-height: 40px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-group { display: flex; gap: 12px; justify-content: center; }
+        .btn {
+            background: linear-gradient(135deg, #d4af37, #f9e29c);
+            color: #0f172a;
+            border: none;
+            padding: 11px 24px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8f9fa;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: none;
+        }
+        .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+        .fade-in { animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks"></canvas>
+
+    <div class="container">
+        <div class="step-badge" id="stepBadge">Step 1 of 22</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="contentArea" class="fade-in">
+            <div class="step-icon" id="stepIcon">✨</div>
+            <div class="step-title" id="stepTitle">Hello Kavita Didi!</div>
+            <div class="step-text" id="stepText"></div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)" disabled>← Peeche</button>
+            <button class="btn" id="nextBtn" onclick="changeStep(1)">Aage Badhein →</button>
+        </div>
+    </div>
+
+    <script>
+        const targetName = "Kavita Didi";
+        let starsPopped = 0;
+        let balloonsPopped = 0;
+
+        const balloonNotes = [
+            "Note 1: 2027 mein aapki smile hamesha aise hi chamakti rahe! 😊✨",
+            "Note 2: Aap har mushkil mein sabse strong aur best Didi ho! 💪💛",
+            "Note 3: Naya saal aapke liye dher saari success aur khushiyan laye! 🏆🎉",
+            "Note 4: Aapki har wish aur sapna 2027 mein poora ho! 🌟🙏",
+            "Note 5: Aviral ki taraf se dher saara pyaar aur party demand! 🍕😂"
+        ];
+
+        const steps = [
+            {
+                icon: "✨",
+                title: `Welcome ${targetName}!`,
+                html: `<div>2027 ke swagat ke liye ek lamba, special aur <span class="highlight">interactive card</span> shuru hota hai! 🎆</div>`
+            },
+            {
+                icon: "🕰️",
+                title: "2026 Ka Safar",
+                html: `<div>Pichle saal ne humein bahut kuch sikhaya, hasaya aur yaadgaar pal diye. ⏳</div>`
+            },
+            {
+                icon: "🌟",
+                title: "Nayi Roshni",
+                html: `<div>Ab waqt hai naye sapnon, naye hauslon aur <span class="highlight">fresh start</span> ka. 🌅</div>`
+            },
+            {
+                icon: "💛",
+                title: "Special Bond",
+                html: `<div>Zindagi ke har mod par <span class="highlight">${targetName}</span> jaisi presence hamesha khaas lagti hai. 🫶</div>`
+            },
+            {
+                icon: "🎯",
+                title: "Goals 2027",
+                html: `<div>Is saal jo bhi target set karo, har ek mein <span class="highlight">success</span> aapke saath ho. 🏆</div>`
+            },
+            {
+                icon: "🌈",
+                title: "Rangon Bhara Saal",
+                html: `<div>Har din mein nayi ummeed, nayi energy aur <span class="highlight">positive vibes</span> bani rahein. ✨</div>`
+            },
+            {
+                icon: "🍃",
+                title: "Tension Free",
+                html: `<div>Purani saari thakan aur worries ko peeche chhod kar bas <span class="highlight">peace</span> chuno. 🌿</div>`
+            },
+            {
+                icon: "📸",
+                title: "Yaadein Banayein",
+                html: `<div>2027 mein dher saari photos, stories aur <span class="highlight">unforgettable moments</span> collect karne hain. 🎞️</div>`
+            },
+            {
+                icon: "🔥",
+                title: "Full Confidence",
+                html: `<div>Apni skills aur dreams par poora bharosa rakho—<span class="highlight">2027</span> aapka hai. 💪</div>`
+            },
+            {
+                icon: "🎶",
+                title: "Good Vibes Only",
+                html: `<div>Hansi, masti aur achhi baaton ke saath har weekend ko <span class="highlight">celebrate</span> karo. 🎉</div>`
+            },
+            {
+                icon: "🥂",
+                title: "Ready For Part 2?",
+                html: `<div>Ab aage shuru hoti hai <span class="highlight">Shayari aur Fun Activities</span> ki asli round! 🎊</div>`
+            },
+            {
+                icon: "🎉",
+                title: `Hello ${targetName}!`,
+                html: `<div>Aapke liye sirf ek wish nahi, balki <span class="highlight">Shayari + Fun Activities</span> wala special <span class="highlight">New Year 2027</span> section! ✨</div>`
+            },
+            {
+                icon: "📜",
+                title: "Ek Pyaari Si Shayari",
+                html: `<div class="shayari">
+                    "Purana saal sabse ho raha hai door, 🕰️<br>
+                    Kya karein yahi hai kudrat ka dastoor. 🌌<br>
+                    Beeti yaadon ko soch kar udaas na ho, 💫<br>
+                    Naya saal aaya hai khushiyan lekar zaroor!" 🎊🥂
+                </div>`
+            },
+            {
+                icon: "🎁",
+                title: "Activity 1: Magic Gift!",
+                html: `<div id="giftArea">
+                    <div>Neeche wale gift box par <span class="highlight">click karke kholo!</span></div>
+                    <div class="gift-box" onclick="openGift()">🎁</div>
+                    <div id="giftMsg" style="font-size:0.9rem; color:#fde68a; min-height:22px;"></div>
+                </div>`
+            },
+            {
+                icon: "💖",
+                title: "Dil Se Dua",
+                html: `<div class="shayari">
+                    "Rishton ki bheed mein sabse alag hai pyaar aapka, 💛<br>
+                    Har mushkil mein banta hai sahara aapka. 🤝<br>
+                    Bhagwan kare 2027 mein mile aapko har khushi, 🌟<br>
+                    Hamesha yunhi chamakta rahe chehra aapka!" 😊✨
+                </div>`
+            },
+            {
+                icon: "🍕",
+                title: "Activity 2: Sach Batao!",
+                html: `<div>
+                    <div style="margin-bottom:10px;">2027 mein <span class="highlight">Aviral</span> ko kitni baar party doge?</div>
+                    <div>
+                        <button class="quiz-btn" onclick="answerQuiz('2 Baar')">Sirf 2 Baar</button>
+                        <button class="quiz-btn" onclick="answerQuiz('Mahine mein 1 Baar')">Har Mahine!</button>
+                        <button class="quiz-btn" onclick="answerQuiz('Jab mangega')">Jab Bhi Maangega!</button>
+                    </div>
+                    <div id="quizReply" style="margin-top:10px; font-size:0.9rem; color:#ffd700; min-height:22px;"></div>
+                </div>`
+            },
+            {
+                icon: "🚀",
+                title: "2027 Ke Liye Dua",
+                html: `<div class="shayari">
+                    "Na koi ranj ho, na koi gham ka saaya, 🌤️<br>
+                    Naya saal aapke liye sirf khushiyan hi laya. 🎉<br>
+                    Aap jo chaho woh har manzil aapko mile, 🎯<br>
+                    Aapke sapnon ka har phool 2027 mein khile!" 🌸✨
+                </div>`
+            },
+            {
+                icon: "⭐",
+                title: "Activity 3: Stars Pop Karo!",
+                html: `<div>
+                    <div>Saare <span class="highlight">5 Golden Stars</span> par tap karke wish unlock karo!</div>
+                    <div class="star-grid" id="starGrid">
+                        <span class="tap-star" onclick="popStar(this)">⭐</span>
+                        <span class="tap-star" onclick="popStar(this)">⭐</span>
+                        <span class="tap-star" onclick="popStar(this)">⭐</span>
+                        <span class="tap-star" onclick="popStar(this)">⭐</span>
+                        <span class="tap-star" onclick="popStar(this)">⭐</span>
+                    </div>
+                    <div id="starStatus" style="font-size:0.88rem; color:#fde68a;">0 / 5 Stars popped!</div>
+                </div>`
+            },
+            {
+                icon: "🎈",
+                title: "Activity 4: Balloons Pop Karo!",
+                html: `<div style="width:100%;">
+                    <div>Har balloon pop karo aur apna <span class="highlight">Special Note</span> padho! 🎁</div>
+                    <div class="balloon-grid" id="balloonGrid">
+                        <span class="tap-balloon" onclick="popBalloon(this, 0)">🎈</span>
+                        <span class="tap-balloon" onclick="popBalloon(this, 1)">🎈</span>
+                        <span class="tap-balloon" onclick="popBalloon(this, 2)">🎈</span>
+                        <span class="tap-balloon" onclick="popBalloon(this, 3)">🎈</span>
+                        <span class="tap-balloon" onclick="popBalloon(this, 4)">🎈</span>
+                    </div>
+                    <div class="balloon-note" id="balloonNote">Kisi bhi balloon par click karo! ✨</div>
+                    <div id="balloonStatus" style="font-size:0.84rem; color:#cbd5e1; margin-top:6px;">0 / 5 Balloons popped!</div>
+                </div>`
+            },
+            {
+                icon: "😄",
+                title: "Masti Hamesha Jaari",
+                html: `<div>Naye saal mein aapki <span class="highlight">smile</span> kabhi kam na ho, aur humari nok-jhok aur masti aise hi chalti rahe! 🎉</div>`
+            },
+            {
+                icon: "🌙",
+                title: "Aakhiri Shayari",
+                html: `<div class="shayari">
+                    "Chaand ko mili hai chandni, sitaron ko chamak, 🌙⭐<br>
+                    2027 mein aapki zindagi mein rahe nayi mehak. 🌸<br>
+                    Dil se deta hai yeh bhai aapko shubhkamnayein, 💌<br>
+                    Hamesha khush raho, yahi hai meri duaayein!" 🙏✨
+                </div>`
+            },
+            {
+                icon: "🎆",
+                title: "Happy New Year 2027!",
+                html: `<div>
+                    Naye saal ki dher saari shubhkamnayein <span class="highlight">${targetName}!</span> 🥂<br>
+                    Saal 2027 aapki life ka sabse yaadgaar aur awesome saal bane!
+                    <br><br>
+                    <strong style="color:#ffd700; font-size:1.05rem;">— Aapka Bhai, Aviral ✨</strong>
+                </div>`
+            }
+        ];
+
+        let currentStep = 0;
+
+        function renderStep() {
+            const contentArea = document.getElementById('contentArea');
+            contentArea.classList.remove('fade-in');
+            void contentArea.offsetWidth;
+            contentArea.classList.add('fade-in');
+
+            const s = steps[currentStep];
+            document.getElementById('stepBadge').textContent = `Step ${currentStep + 1} of ${steps.length}`;
+            document.getElementById('progressFill').style.width = `${((currentStep + 1) / steps.length) * 100}%`;
+            document.getElementById('stepIcon').textContent = s.icon;
+            document.getElementById('stepTitle').textContent = s.title;
+            document.getElementById('stepText').innerHTML = s.html;
+
+            document.getElementById('prevBtn').disabled = currentStep === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentStep === steps.length - 1) {
+                nextBtn.textContent = "Phir Se Dekhein ↺";
+                bigCelebration();
+            } else {
+                nextBtn.textContent = "Aage Badhein →";
+            }
+            starsPopped = 0;
+            balloonsPopped = 0;
+        }
+
+        function changeStep(direction) {
+            if (currentStep === steps.length - 1 && direction === 1) {
+                currentStep = 0;
+            } else {
+                currentStep += direction;
+            }
+            if (currentStep < 0) currentStep = 0;
+            if (currentStep >= steps.length) currentStep = steps.length - 1;
+            renderStep();
+        }
+
+        function openGift() {
+            const msg = document.getElementById('giftMsg');
+            const box = document.querySelector('.gift-box');
+            box.textContent = "🎊";
+            msg.innerHTML = "<strong>BOOM!</strong> Aapke liye 2027 ki sabse badi smile aur dher saari khushiyan! 🎆";
+            bigCelebration();
+        }
+
+        function answerQuiz(choice) {
+            const reply = document.getElementById('quizReply');
+            if (choice === '2 Baar') {
+                reply.textContent = "Arre itni kanjoosi? 😅 Chalo 2 bhi chalega, par pizza bada hona chahiye! 🍕";
+            } else if (choice === 'Mahine mein 1 Baar') {
+                reply.textContent = "Waah! Yeh hui na baat! Screenshot le liya hai 😎📸";
+            } else {
+                reply.textContent = "Best Didi! 2027 mein Aviral ki mauj hi mauj! 🎉🥂";
+            }
+            createBurst(canvas.width / 2, canvas.height / 2, 35);
+        }
+
+        function popStar(el) {
+            if (el.classList.contains('popped')) return;
+            el.classList.add('popped');
+            starsPopped++;
+            const status = document.getElementById('starStatus');
+            createBurst(
+                Math.random() * canvas.width * 0.6 + canvas.width * 0.2,
+                Math.random() * canvas.height * 0.4 + canvas.height * 0.1,
+                22
+            );
+            if (starsPopped >= 5) {
+                status.innerHTML = "<strong style='color:#ffd700;'>Yay! Saare stars pop ho gaye! Ab aage badho → ✨</strong>";
+                bigCelebration();
+            } else {
+                status.textContent = `${starsPopped} / 5 Stars popped!`;
+            }
+        }
+
+        function popBalloon(el, index) {
+            if (el.classList.contains('popped')) return;
+            el.classList.add('popped');
+            balloonsPopped++;
+            const noteEl = document.getElementById('balloonNote');
+            const statusEl = document.getElementById('balloonStatus');
+            noteEl.textContent = balloonNotes[index];
+            createBurst(
+                Math.random() * canvas.width * 0.6 + canvas.width * 0.2,
+                Math.random() * canvas.height * 0.4 + canvas.height * 0.1,
+                28
+            );
+            if (balloonsPopped >= 5) {
+                statusEl.innerHTML = "<strong style='color:#ffd700;'>Saare balloons pop ho gaye! Saare notes mil gaye 🎉</strong>";
+                bigCelebration();
+            } else {
+                statusEl.textContent = `${balloonsPopped} / 5 Balloons popped!`;
+            }
+        }
+
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+
+        function createBurst(x, y, count = 30) {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ffffff', '#f9e29c', '#a29bfe'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count;
+                const speed = Math.random() * 4.5 + 1.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color
+                });
+            }
+        }
+
+        function bigCelebration() {
+            createBurst(canvas.width / 2, canvas.height / 3, 50);
+            setTimeout(() => createBurst(canvas.width / 4, canvas.height / 2.5, 40), 250);
+            setTimeout(() => createBurst((canvas.width * 3) / 4, canvas.height / 2.5, 40), 500);
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(9, 10, 15, 0.22)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.alpha -= 0.015;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.alpha;
+                ctx.fill();
+                if (p.alpha <= 0) particles.splice(idx, 1);
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+        setInterval(() => {
+            createBurst(Math.random() * canvas.width, Math.random() * (canvas.height * 0.5), 24);
+        }, 2000);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        renderStep();
+    </script>
+</body>
+</html>
